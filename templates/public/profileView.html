@@ -1,0 +1,144 @@
+{% extends 'layout/base.html' %}
+{% load static %}
+
+{% block title %}Profile - ShowUp2Move{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/profileView.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-wrapper">
+
+    <div class="content-inner mx-auto">
+
+        <!-- PROFILE HEADER -->
+        <div class="d-flex align-items-center mb-4">
+
+            <div class="avatar me-3">
+
+                {% if profile.avatar %}
+                    <img src="{{ profile.avatar.url }}" alt="avatar">
+                {% else %}
+                    <img src="https://i.imgur.com/uMe9eYU.jpeg" alt="avatar">
+                {% endif %}
+
+            </div>
+
+            <div>
+
+                <h4 class="mb-0">
+                    {{ profile_user.username }}
+                </h4>
+
+                <div class="muted">
+                    {{ profile.bio|default:"No bio yet." }}
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- EVENTS -->
+        <div class="content-box p-3 mb-3">
+
+            <h6 class="mb-3">Events</h6>
+
+            <div class="row g-2">
+
+                <div class="col-6">
+
+                    <div class="mini-box">
+
+                        <div class="muted">
+                            Hosted
+                        </div>
+
+                        <div class="mini-value">
+                            {{ profile_user.event_set.count }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-6">
+
+                    <div class="mini-box">
+
+                        <div class="muted">
+                            Joined
+                        </div>
+
+                        <div class="mini-value">
+                            {{ profile_user.joined_events.count }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SPORTS -->
+        <div class="content-box p-3 mb-3">
+
+            <h6 class="mb-2">Sports</h6>
+
+            <div class="d-flex flex-wrap gap-2">
+
+                {% for sport in sports %}
+
+                    <span class="tag">
+                        {{ sport.name }}
+                    </span>
+
+                {% empty %}
+
+                    <div class="muted">
+                        No sports added.
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <!-- SKILL LEVELS -->
+        <div class="content-box p-3">
+
+            <h6 class="mb-2">Skill Levels</h6>
+
+            {% for sport in sports %}
+
+                <div class="skill d-flex justify-content-between">
+
+                    <span>
+                        {{ sport.name }}
+                    </span>
+
+                    <span>
+                        {{ sport.level }}
+                    </span>
+
+                </div>
+
+            {% empty %}
+
+                <div class="muted">
+                    No skill levels added.
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
